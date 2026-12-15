@@ -1,0 +1,6 @@
+{
+  "name": "رفقة الذكر",
+  "description": "تطبيق رفقة الذكر الإسلامي الاجتماعي لقراءة دعاء الصباح ودعاء كميل والاستماع للقرّاء الحقيقيين والحفظ والمراجعة والعمل دون إنترنت",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

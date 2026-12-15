@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">رفقة الذكر</string>
+    <string name="app_tagline">اجعل الذكر رفيق يومك</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_duas">الأدعية</string>
+    <string name="nav_reciters">القراء</string>
+    <string name="nav_academy">الحفظ</string>
+    <string name="nav_social">الرفقة</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_subtitle">احفظ وردك وتقدّمك وشارك رحلتك مع أصدقائك بأمان وخصوصية</string>
+    <string name="dua_sabah_title">دعاء الصباح</string>
+    <string name="dua_kumayl_title">دعاء كميل</string>
+    <string name="notification_channel_playback">تشغيل الأدعية في الخلفية</string>
+    <string name="notification_channel_encouragement">التشجيع وتذكير الورد اليومي</string>
+    <string name="share_link_domain">https://rifqat-al-dhikr.web.app/invite/</string>
+</resources>

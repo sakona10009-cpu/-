@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account record (PII isolated)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Social profile with privacy flags and summary progress",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "shareProgressWithFriends": { "type": "boolean" },
+        "totalMemorizedSections": { "type": "integer" },
+        "completionPercent": { "type": "integer" },
+        "weeklyGoalSections": { "type": "integer" },
+        "weeklyCompletedSections": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "usernameLower", "displayName", "inviteCode", "privateAccount", "shareProgressWithFriends", "createdAt", "updatedAt"]
+    },
+    "UsernameDirectoryEntry": {
+      "title": "UsernameDirectoryEntry",
+      "description": "Public lookup record mapping lowercase username to uid",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "usernameLower", "displayName", "createdAt", "updatedAt"]
+    },
+    "Supplication": {
+      "title": "Supplication",
+      "description": "Supplication metadata and source attribution",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "sectionCount": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "sourceName", "sectionCount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SupplicationSection": {
+      "title": "SupplicationSection",
+      "description": "Numbered Arabic section of a supplication",
+      "type": "object",
+      "properties": {
+        "supplicationId": { "type": "string" },
+        "sectionNumber": { "type": "integer" },
+        "arabicTextWithTashkeel": { "type": "string" },
+        "arabicTextPlain": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplicationId", "sectionNumber", "arabicTextWithTashkeel", "arabicTextPlain", "createdAt", "updatedAt"]
+    },
+    "Reader": {
+      "title": "Reader",
+      "description": "Verified reciter belonging to one of three groups",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "groupType": { "type": "string", "enum": ["HAMAD_ABU_ALI", "IRAQI", "IRANIAN"] },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "featuredOrder": { "type": "integer" },
+        "verifiedSource": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "groupType", "featuredOrder", "createdAt", "updatedAt"]
+    },
+    "AudioFile": {
+      "title": "AudioFile",
+      "description": "Verified audio recording metadata for a reader and supplication",
+      "type": "object",
+      "properties": {
+        "readerId": { "type": "string" },
+        "readerName": { "type": "string" },
+        "readerGroup": { "type": "string", "enum": ["HAMAD_ABU_ALI", "IRAQI", "IRANIAN"] },
+        "supplicationId": { "type": "string" },
+        "sectionNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "fileSizeBytes": { "type": "integer" },
+        "verifiedPermission": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["readerId", "readerName", "readerGroup", "supplicationId", "sectionNumber", "title", "audioUrl", "verifiedPermission", "createdAt", "updatedAt"]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "User-synced record of offline audio downloads",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "audioId": { "type": "string" },
+        "supplicationId": { "type": "string" },
+        "readerId": { "type": "string" },
+        "sectionNumber": { "type": "integer" },
+        "fileSizeBytes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "PAUSED", "FAILED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "audioId", "supplicationId", "readerId", "sectionNumber", "fileSizeBytes", "status", "createdAt", "updatedAt"]
+    },
+    "PlaybackSettings": {
+      "title": "PlaybackSettings",
+      "description": "User playback, reader, speed, and repeat preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "preferredReaderId": { "type": "string" },
+        "playbackSpeed": { "type": "number" },
+        "repeatMode": { "type": "string", "enum": ["NONE", "SINGLE_SECTION", "SECTION_RANGE", "FULL_SUPPLICATION", "INFINITE"] },
+        "repeatCount": { "type": "integer" },
+        "rangeStartSection": { "type": "integer" },
+        "rangeEndSection": { "type": "integer" },
+        "lastSupplicationId": { "type": "string" },
+        "lastSectionNumber": { "type": "integer" },
+        "lastPositionMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "preferredReaderId", "playbackSpeed", "repeatMode", "repeatCount", "updatedAt"]
+    },
+    "MemorizationProgress": {
+      "title": "MemorizationProgress",
+      "description": "Section-level reading, memorization, and test status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "supplicationId": { "type": "string" },
+        "sectionNumber": { "type": "integer" },
+        "status": { "type": "string", "enum": ["UNREAD", "READ", "MEMORIZED", "TESTED"] },
+        "highestStage": { "type": "integer" },
+        "lastScorePercent": { "type": "integer" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "supplicationId", "sectionNumber", "status", "highestStage", "lastScorePercent", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "ReviewSchedule": {
+      "title": "ReviewSchedule",
+      "description": "Spaced repetition review schedule (+1d, +3d, +7d, +14d, +30d)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "supplicationId": { "type": "string" },
+        "sectionNumber": { "type": "integer" },
+        "intervalDays": { "type": "integer" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "completedReviews": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "supplicationId", "sectionNumber", "intervalDays", "nextReviewEpochMs", "completedReviews", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlocked user achievement badge",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "code", "title", "message", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Pending, accepted, or rejected friend request",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "receiverUid": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderDisplayName": { "type": "string" },
+        "receiverUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED"] },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "receiverUid", "senderUsername", "senderDisplayName", "receiverUsername", "status", "participantUids", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Confirmed bidirectional friendship",
+      "type": "object",
+      "properties": {
+        "user1Uid": { "type": "string" },
+        "user2Uid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user1Uid", "user2Uid", "memberUids", "createdAt"]
+    },
+    "Block": {
+      "title": "Block",
+      "description": "User block record",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string" },
+        "blockedUid": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "blockedUsername", "createdAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Private dhikr & memorization group",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerUid", "memberUids", "inviteCode", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Member metadata inside a group",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "groupOwnerUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "MEMBER"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "groupId", "groupOwnerUid", "displayName", "username", "role", "joinedAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Group memorization or reading challenge",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "supplicationId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetSections": { "type": "integer" },
+        "creatorUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "completedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "supplicationId", "title", "targetSections", "creatorUid", "memberUids", "completedUids", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Encouragement or reminder notification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["ENCOURAGEMENT", "REMINDER", "SOCIAL", "ADMIN"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "PrivacySettings": {
+      "title": "PrivacySettings",
+      "description": "User privacy & notification toggles",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "shareProgressWithFriends": { "type": "boolean" },
+        "dailyWirdReminderEnabled": { "type": "boolean" },
+        "encouragementNotificationsEnabled": { "type": "boolean" },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "privateAccount", "shareProgressWithFriends", "dailyWirdReminderEnabled", "encouragementNotificationsEnabled", "reminderHour", "reminderMinute", "updatedAt"]
+    },
+    "InvitationLink": {
+      "title": "InvitationLink",
+      "description": "Shareable personal invite link metadata",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerUsername": { "type": "string" },
+        "ownerDisplayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "ownerUsername", "ownerDisplayName", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User moderation report for admin review",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetId", "targetType", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Private user account metadata" },
+    "/profiles/{userId}": { "schema": "Profile", "description": "Social user profile" },
+    "/username_directory/{usernameLower}": { "schema": "UsernameDirectoryEntry", "description": "Exact username lookup" },
+    "/supplications/{supplicationId}": { "schema": "Supplication", "description": "Supplications library" },
+    "/supplication_sections/{sectionId}": { "schema": "SupplicationSection", "description": "Supplication numbered sections" },
+    "/readers/{readerId}": { "schema": "Reader", "description": "Real verified reciters" },
+    "/audio_files/{audioId}": { "schema": "AudioFile", "description": "Verified reciter audio files" },
+    "/users/{userId}/downloads/{downloadId}": { "schema": "DownloadRecord", "description": "Offline audio downloads" },
+    "/users/{userId}/playback_settings/{settingId}": { "schema": "PlaybackSettings", "description": "User playback preferences" },
+    "/users/{userId}/memorization_progress/{progressId}": { "schema": "MemorizationProgress", "description": "Memorization stage & status" },
+    "/users/{userId}/review_schedule/{scheduleId}": { "schema": "ReviewSchedule", "description": "Spaced repetition review schedule" },
+    "/users/{userId}/achievements/{achievementId}": { "schema": "Achievement", "description": "Earned achievements" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": "AppNotification", "description": "User notifications" },
+    "/users/{userId}/privacy_settings/{settingId}": { "schema": "PrivacySettings", "description": "Privacy and reminder settings" },
+    "/friend_requests/{requestId}": { "schema": "FriendRequest", "description": "Friend requests" },
+    "/friendships/{friendshipId}": { "schema": "Friendship", "description": "Friendships" },
+    "/blocks/{blockId}": { "schema": "Block", "description": "Blocked users" },
+    "/groups/{groupId}": { "schema": "Group", "description": "Private groups" },
+    "/groups/{groupId}/members/{memberUid}": { "schema": "GroupMember", "description": "Group members" },
+    "/challenges/{challengeId}": { "schema": "Challenge", "description": "Group challenges" },
+    "/invitation_links/{code}": { "schema": "InvitationLink", "description": "Invitation deep links" },
+    "/reports/{reportId}": { "schema": "Report", "description": "User reports" }
+  }
+}
